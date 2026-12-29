@@ -1,0 +1,23 @@
+{
+  "name": "portal-it",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Company portal demo with an animated login, calendar and two interactive 3D scenes",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "format": "prettier --write ."
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.170.0",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

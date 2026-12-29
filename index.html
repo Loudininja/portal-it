@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Portal IT</title>
+    <meta
+      name="description"
+      content="Company portal demo with an animated login, calendar and interactive 3D scenes."
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0b1730" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1730'/%3E%3Cpath d='M9 25V9h14v16' fill='none' stroke='%23fff' stroke-width='3.4'/%3E%3Cpath d='M16 14v11' stroke='%23ff7a2f' stroke-width='4'/%3E%3C/svg%3E"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..750&display=swap"
+    />
+  </head>
+  <body>
+    <main id="login">
+      <video
+        id="login-video"
+        muted
+        loop
+        playsinline
+        preload="auto"
+        poster="/login-scene.webp"
+        aria-hidden="true"
+        src="/login-scene.mp4"
+      ></video>
+      <section class="gate" aria-labelledby="login-title">
+        <i class="gate-body"></i><i class="gate-door left"></i><i class="gate-door right"></i
+        ><i class="gate-top"></i><i class="gate-base"></i>
+        <svg
+          class="lights"
+          viewBox="0 0 532 44"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        ></svg>
+        <header>
+          <h1 class="brand" id="login-title">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M7 29V6h18v23" fill="none" stroke="currentColor" stroke-width="4" />
+              <path d="M16 13v16" stroke="#ff7a2f" stroke-width="5" />
+            </svg>
+            Portal IT
+          </h1>
+          <p>Sign in to open the demo</p>
+        </header>
+        <form id="login-form" novalidate>
+          <label class="form-field"
+            >User<input
+              id="user"
+              autocomplete="off"
+              autocapitalize="none"
+              spellcheck="false"
+              required
+          /></label>
+          <label class="form-field"
+            >Password<input id="password" type="password" autocomplete="off" required
+          /></label>
+          <div class="hint">
+            <span>User <b>admin</b>, password <b>admin</b></span>
+            <button class="link-button" type="button" id="fill">Fill in</button>
+          </div>
+          <button class="button" id="enter">Sign in</button>
+          <p class="error" id="login-error" role="alert"></p>
+        </form>
+      </section>
+      <div class="scene-controls">
+        <button type="button" id="toggle-christmas"></button>
+        <button type="button" id="toggle-video">Pause scene</button>
+      </div>
+    </main>
+
+    <div id="app" hidden>
+      <nav class="sidebar" aria-label="Portal menu">
+        <span class="brand">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M7 29V6h18v23" fill="none" stroke="currentColor" stroke-width="4" />
+            <path d="M16 13v16" stroke="#ff7a2f" stroke-width="5" />
+          </svg>
+          Portal IT
+        </span>
+        <a href="#home"
+          ><svg class="icon" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" /></svg
+          >Home</a
+        >
+        <a href="#team"
+          ><svg class="icon" viewBox="0 0 24 24">
+            <circle cx="9" cy="8" r="3.5" />
+            <path
+              d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M16 5a3.5 3.5 0 0 1 0 6.5M18 14.5c2.3.8 3.5 2.7 3.5 5.5"
+            /></svg
+          >Team</a
+        >
+        <a href="#calendar"
+          ><svg class="icon" viewBox="0 0 24 24">
+            <path d="M4 6h16v14H4zM4 10.5h16M8 3v5M16 3v5" /></svg
+          >Calendar</a
+        >
+        <a href="#globe"
+          ><svg class="icon" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="8.5" />
+            <path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17" /></svg
+          >3D globe</a
+        >
+        <a href="#yard"
+          ><svg class="icon" viewBox="0 0 24 24">
+            <path d="M12 3l8.5 4.5v9L12 21l-8.5-4.5v-9zM3.5 7.5L12 12l8.5-4.5M12 12v9" /></svg
+          >3D yard</a
+        >
+        <a href="#settings"
+          ><svg class="icon" viewBox="0 0 24 24">
+            <path d="M4 7h9M17 7h3M4 17h3M11 17h9" />
+            <circle cx="15" cy="7" r="2" />
+            <circle cx="9" cy="17" r="2" /></svg
+          >Settings</a
+        >
+        <div class="sidebar-end">
+          <button class="sign-out" type="button" data-sign-out>Sign out</button>
+        </div>
+      </nav>
+      <main class="content" id="page" tabindex="-1"></main>
+    </div>
+    <canvas id="snow" aria-hidden="true"></canvas>
+    <dialog id="event-dialog">
+      <form method="dialog" id="event-form">
+        <h2 id="event-date"></h2>
+        <label class="form-field">Event<input id="event-title" maxlength="40" required /></label>
+        <label class="form-field"
+          >Type<select id="event-kind">
+            <option value="meeting">Meeting</option>
+            <option value="delivery">Delivery</option>
+          </select></label
+        >
+        <div class="button-row">
+          <button class="button" value="save">Save</button>
+          <button class="button ghost" value="" formnovalidate>Cancel</button>
+        </div>
+      </form>
+    </dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
